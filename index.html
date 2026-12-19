@@ -1,119 +1,66 @@
-```html
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abdou Samed — Développeur Web Freelance | Nouakchott</title>
-    
-    <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Polices Google Fonts : Inter & Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Icônes Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Configuration Tailwind CSS -->
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Poppins', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Poppins', 'sans-serif'], },
                     colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            400: '#818cf8',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                        },
-                        accent: {
-                            400: '#34d399',
-                            500: '#10b981',
-                            600: '#059669',
-                        }
+                        brand: { 50: '#eef2ff', 100: '#e0e7ff', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', },
+                        accent: { 400: '#34d399', 500: '#10b981', 600: '#059669', }
                     }
                 }
             }
         }
     </script>
-
-    <!-- Styles personnalisés pour les animations au défilement -->
     <style>
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .hero-glow {
-            background: radial-gradient(circle at 50% 40%, rgba(99, 102, 241, 0.18), transparent 65%);
-        }
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .hero-glow { background: radial-gradient(circle at 50% 40%, rgba(99, 102, 241, 0.18), transparent 65%); }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white">
 
-    <!-- Notification Toast (copie de numéro / actions) -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-2xl border border-slate-700/50 dark:border-slate-200 transition-all">
         <i class="fa-solid fa-circle-check text-accent-400 dark:text-accent-600 text-base"></i>
         <span id="toast-message">Numéro copié dans le presse-papiers !</span>
     </div>
 
-    <!-- 1. Barre de navigation fixe -->
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
-                <!-- Logo -->
                 <a href="#accueil" class="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight group">
-                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform text-sm">
-                        AS
-                    </span>
-                    <span class="text-slate-900 dark:text-white">
-                        Abdou Samed<span class="text-brand-600 dark:text-brand-400">.</span>
-                    </span>
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform text-sm">AS</span>
+                    <span class="text-slate-900 dark:text-white">Abdou Samed<span class="text-brand-600 dark:text-brand-400">.</span></span>
                 </a>
-
-                <!-- Liens Desktop -->
                 <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
                     <a href="#a-propos" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">À propos</a>
                     <a href="#services" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Services</a>
                     <a href="#projets" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projets</a>
                     <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
                 </nav>
-
-                <!-- Actions : Mode Sombre/Clair + Bouton Contact + Menu Mobile -->
                 <div class="flex items-center gap-3">
-                    <button id="theme-toggle" type="button" aria-label="Basculer entre mode sombre et clair"
-                        class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <button id="theme-toggle" type="button" aria-label="Basculer entre mode sombre et clair" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-brand-500">
                         <i id="theme-toggle-dark-icon" class="fa-solid fa-moon text-base hidden"></i>
                         <i id="theme-toggle-light-icon" class="fa-solid fa-sun text-base text-amber-400 hidden"></i>
                     </button>
-
-                    <a href="#contact" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-md shadow-brand-600/20 transition-all hover:-translate-y-0.5">
-                        Me contacter
-                    </a>
-
-                    <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu mobile"
-                        class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <a href="#contact" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-md shadow-brand-600/20 transition-all hover:-translate-y-0.5">Me contacter</a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu mobile" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                         <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
                     </button>
                 </div>
             </div>
         </div>
-
-        <!-- Menu Mobile déroulant -->
         <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2 shadow-xl">
             <a href="#a-propos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">À propos</a>
             <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Services</a>
@@ -123,147 +70,75 @@
     </header>
 
     <main>
-        <!-- 2. Section Héros -->
         <section id="accueil" class="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden hero-glow">
-            <!-- Formes décoratives floues -->
             <div class="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
                 <div class="absolute top-20 left-1/4 w-72 h-72 md:w-96 md:h-96 bg-brand-500/15 dark:bg-brand-500/10 rounded-full blur-3xl"></div>
                 <div class="absolute bottom-10 right-1/4 w-72 h-72 md:w-96 md:h-96 bg-accent-500/15 dark:bg-accent-500/10 rounded-full blur-3xl"></div>
             </div>
-
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <!-- Badge de localisation et disponibilité -->
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/25 text-accent-600 dark:text-accent-400 text-xs sm:text-sm font-medium mb-8">
                     <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
                     Disponible en freelance à Nouakchott, Mauritanie
                 </div>
-
-                <!-- Titre principal -->
                 <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.15] max-w-4xl mx-auto mb-6">
                     Billetterie, E-commerce &amp;
-                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-violet-500 to-accent-500 dark:from-brand-400 dark:via-violet-400 dark:to-accent-400">
-                        Visibilité Google Maps
-                    </span>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-violet-500 to-accent-500 dark:from-brand-400 dark:via-violet-400 dark:to-accent-400">Visibilité Google Maps</span>
                 </h1>
-
-                <!-- Sous-titre -->
                 <p class="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
                     Je suis <strong class="text-slate-900 dark:text-white font-semibold">Abdou Samed</strong>, développeur web freelance. J'aide les organisateurs d'événements, commerçants et entreprises à Nouakchott à vendre en ligne, gérer leurs billets de concerts et être facilement trouvés sur Google Maps.
                 </p>
-
-                <!-- Boutons d'action -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="#projets" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-2xl shadow-lg shadow-brand-600/30 transition-all hover:-translate-y-1">
-                        Voir mes projets
-                        <i class="fa-solid fa-arrow-right text-sm"></i>
-                    </a>
-                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-slate-800 dark:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 rounded-2xl shadow-sm transition-all hover:-translate-y-1">
-                        Me contacter
-                    </a>
+                    <a href="#projets" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-2xl shadow-lg shadow-brand-600/30 transition-all hover:-translate-y-1">Voir mes projets <i class="fa-solid fa-arrow-right text-sm"></i></a>
+                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-slate-800 dark:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 rounded-2xl shadow-sm transition-all hover:-translate-y-1">Me contacter</a>
                 </div>
-
-                <!-- Points forts en bas du Héros -->
                 <div class="mt-16 pt-10 border-t border-slate-200/70 dark:border-slate-800/70 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
-                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60">
-                        <i class="fa-solid fa-ticket text-2xl text-brand-500 mb-2"></i>
-                        <span class="font-semibold text-sm text-slate-900 dark:text-white">Billetterie &amp; QR Code</span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Concerts, festivals &amp; soirées</span>
-                    </div>
-                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60">
-                        <i class="fa-solid fa-bag-shopping text-2xl text-violet-500 mb-2"></i>
-                        <span class="font-semibold text-sm text-slate-900 dark:text-white">Boutiques E-commerce</span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Vente en ligne &amp; panier fluide</span>
-                    </div>
-                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60">
-                        <i class="fa-solid fa-map-location-dot text-2xl text-accent-500 mb-2"></i>
-                        <span class="font-semibold text-sm text-slate-900 dark:text-white">Google Maps &amp; SEO Local</span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Positionnement à Nouakchott</span>
-                    </div>
+                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60"><i class="fa-solid fa-ticket text-2xl text-brand-500 mb-2"></i><span class="font-semibold text-sm text-slate-900 dark:text-white">Billetterie &amp; QR Code</span><span class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Concerts, festivals &amp; soirées</span></div>
+                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60"><i class="fa-solid fa-bag-shopping text-2xl text-violet-500 mb-2"></i><span class="font-semibold text-sm text-slate-900 dark:text-white">Boutiques E-commerce</span><span class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Vente en ligne &amp; panier fluide</span></div>
+                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60"><i class="fa-solid fa-map-location-dot text-2xl text-accent-500 mb-2"></i><span class="font-semibold text-sm text-slate-900 dark:text-white">Google Maps &amp; SEO Local</span><span class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Positionnement à Nouakchott</span></div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. Section À propos & Compétences -->
+        <!-- 3. Section À propos & Compétences - PHOTO MODIFIÉE ICI -->
         <section id="a-propos" class="py-20 md:py-28 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
-                    <!-- Visuel Profil -->
                     <div class="lg:col-span-5 flex justify-center">
                         <div class="relative w-full max-w-sm">
                             <div class="absolute -inset-3 bg-gradient-to-tr from-brand-500 to-accent-500 rounded-3xl opacity-20 blur-xl"></div>
                             <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl bg-slate-100 dark:bg-slate-800 aspect-[4/5]">
-                                <img src="https://placehold.co/600x750/1e293b/f8fafc?text=Abdou+Samed" 
+                                <!-- ✅ TA PHOTO EN COSTUME ICI - fichier photo-profil.jpg à uploader avec index.html -->
+                                <img src="photo-profil.jpg" 
                                      alt="Abdou Samed — Développeur Web Freelance à Nouakchott"
-                                     onerror="this.src='https://placehold.co/600x750/1e293b/f8fafc?text=Developpeur+Web'"
+                                     onerror="this.src='https://placehold.co/600x750/1e293b/f8fafc?text=Abdou+Samed'"
                                      class="w-full h-full object-cover">
                                 <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/60 dark:border-slate-700/60 shadow-lg flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-location-dot text-lg"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-bold text-slate-900 dark:text-white">Nouakchott, Mauritanie</p>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400">Développeur Web Freelance</p>
-                                    </div>
+                                    <div class="w-10 h-10 rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot text-lg"></i></div>
+                                    <div><p class="text-sm font-bold text-slate-900 dark:text-white">Nouakchott, Mauritanie</p><p class="text-xs text-slate-500 dark:text-slate-400">Développeur Web Freelance</p></div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Biographie & Badges -->
                     <div class="lg:col-span-7">
                         <span class="text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">À propos de moi</span>
-                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-2 mb-6">
-                            Des solutions digitales pensées pour le marché local et international
-                        </h2>
-                        <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed mb-4">
-                            Basé à <strong class="text-slate-900 dark:text-white">Nouakchott, Mauritanie</strong>, j'accompagne les entrepreneurs, boutiques, restaurants et organisateurs d'événements dans leur transformation numérique. Mon objectif est simple : créer des sites rapides, clairs et faciles à utiliser sur téléphone comme sur ordinateur.
-                        </p>
-                        <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed mb-8">
-                            De la mise en ligne d'une billetterie de concert avec QR Code au développement d'une boutique e-commerce complète, jusqu'au positionnement précis de votre commerce sur <strong class="text-slate-900 dark:text-white">Google Maps</strong>, je vous livre des outils concrets qui génèrent des clients.
-                        </p>
-
-                        <!-- Compétences -->
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-2 mb-6">Des solutions digitales pensées pour le marché local et international</h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed mb-4">Basé à <strong class="text-slate-900 dark:text-white">Nouakchott, Mauritanie</strong>, j'accompagne les entrepreneurs, boutiques, restaurants et organisateurs d'événements dans leur transformation numérique. Mon objectif est simple : créer des sites rapides, clairs et faciles à utiliser sur téléphone comme sur ordinateur.</p>
+                        <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed mb-8">De la mise en ligne d'une billetterie de concert avec QR Code au développement d'une boutique e-commerce complète, jusqu'au positionnement précis de votre commerce sur <strong class="text-slate-900 dark:text-white">Google Maps</strong>, je vous livre des outils concrets qui génèrent des clients.</p>
                         <div>
-                            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
-                                Compétences &amp; Technologies
-                            </h3>
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Compétences &amp; Technologies</h3>
                             <div class="flex flex-wrap gap-2.5">
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-brands fa-html5 text-orange-500"></i> HTML5
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-brands fa-css3-alt text-blue-500"></i> CSS3
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-brands fa-js text-yellow-400"></i> JavaScript
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-brands fa-react text-cyan-400"></i> React
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-brands fa-node-js text-emerald-500"></i> Node.js
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-brands fa-php text-indigo-400"></i> PHP / Laravel
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-solid fa-database text-sky-500"></i> MySQL
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-solid fa-mobile-screen-button text-purple-400"></i> Responsive Design
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-solid fa-credit-card text-amber-500"></i> Paiement en ligne
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-solid fa-qrcode text-brand-400"></i> Billetterie &amp; QR Code
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-solid fa-map-pin text-rose-500"></i> Google Maps &amp; SEO Local
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-brands fa-google text-emerald-400"></i> Google Business Profile
-                                </span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-brands fa-html5 text-orange-500"></i> HTML5</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-brands fa-css3-alt text-blue-500"></i> CSS3</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-brands fa-js text-yellow-400"></i> JavaScript</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-brands fa-react text-cyan-400"></i> React</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-brands fa-node-js text-emerald-500"></i> Node.js</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-brands fa-php text-indigo-400"></i> PHP / Laravel</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-solid fa-database text-sky-500"></i> MySQL</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-solid fa-mobile-screen-button text-purple-400"></i> Responsive Design</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-solid fa-credit-card text-amber-500"></i> Paiement en ligne</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-solid fa-qrcode text-brand-400"></i> Billetterie &amp; QR Code</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-solid fa-map-pin text-rose-500"></i> Google Maps &amp; SEO Local</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium"><i class="fa-brands fa-google text-emerald-400"></i> Google Business Profile</span>
                             </div>
                         </div>
                     </div>
@@ -271,551 +146,11 @@
             </div>
         </section>
 
-        <!-- 4. Section Services (4 cartes) -->
         <section id="services" class="py-20 md:py-28">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-                    <span class="text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Services</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-2 mb-4">Ce que je peux réaliser pour vous</h2>
-                    <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-                        Des prestations clés en main, adaptées aux besoins des entreprises et créateurs à Nouakchott.
-                    </p>
-                </div>
-
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal"><span class="text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Services</span><h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-2 mb-4">Ce que je peux réaliser pour vous</h2><p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg">Des prestations clés en main, adaptées aux besoins des entreprises et créateurs à Nouakchott.</p></div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
-                    <!-- Service 1 : Billetterie & Événements -->
-                    <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500/60 dark:hover:border-brand-500/60 transition-all hover:-translate-y-1 shadow-sm hover:shadow-xl flex flex-col">
-                        <div class="w-14 h-14 rounded-2xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-6">
-                            <i class="fa-solid fa-ticket text-2xl"></i>
-                        </div>
-                        <h3 class="font-display text-lg font-bold mb-3">Billetterie &amp; Événements</h3>
-                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1">
-                            Vente de billets de concerts, réservations en ligne et génération de billets numériques avec QR Code unique.
-                        </p>
-                    </div>
-
-                    <!-- Service 2 : Boutiques E-commerce -->
-                    <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-violet-500/60 dark:hover:border-violet-500/60 transition-all hover:-translate-y-1 shadow-sm hover:shadow-xl flex flex-col">
-                        <div class="w-14 h-14 rounded-2xl bg-violet-600/10 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-6">
-                            <i class="fa-solid fa-cart-shopping text-2xl"></i>
-                        </div>
-                        <h3 class="font-display text-lg font-bold mb-3">Boutiques E-commerce</h3>
-                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1">
-                            Sites de vente en ligne complets avec panier dynamique, gestion des commandes et paiement mobile ou à la livraison.
-                        </p>
-                    </div>
-
-                    <!-- Service 3 : Positionnement Google Maps -->
-                    <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-accent-500/60 dark:hover:border-accent-500/60 transition-all hover:-translate-y-1 shadow-sm hover:shadow-xl flex flex-col">
-                        <div class="w-14 h-14 rounded-2xl bg-accent-500/10 text-accent-600 dark:text-accent-400 flex items-center justify-center mb-6">
-                            <i class="fa-solid fa-map-location-dot text-2xl"></i>
-                        </div>
-                        <h3 class="font-display text-lg font-bold mb-3">Positionnement Google Maps</h3>
-                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1">
-                            Ajout et optimisation d'entreprises, boutiques et restaurants sur Google Maps pour attirer davantage de clients locaux.
-                        </p>
-                    </div>
-
-                    <!-- Service 4 : Sites Vitrines & Maintenance -->
-                    <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 dark:hover:border-amber-500/60 transition-all hover:-translate-y-1 shadow-sm hover:shadow-xl flex flex-col">
-                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-6">
-                            <i class="fa-solid fa-globe text-2xl"></i>
-                        </div>
-                        <h3 class="font-display text-lg font-bold mb-3">Sites Vitrines &amp; Maintenance</h3>
-                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1">
-                            Sites professionnels rapides, optimisés pour mobile et SEO, avec accompagnement et maintenance continue.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. Section Projets filtrable avec modales -->
-        <section id="projets" class="py-20 md:py-28 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-                    <span class="text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Portfolio</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-2 mb-4">Projets récents</h2>
-                    <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-                        Filtrez par catégorie et cliquez sur une carte pour découvrir les détails de chaque réalisation.
-                    </p>
-                </div>
-
-                <!-- Filtres -->
-                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal" role="group" aria-label="Filtrer les projets">
-                    <button data-filter="tous" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-md shadow-brand-600/20 transition-all">
-                        Tous
-                    </button>
-                    <button data-filter="billetterie" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 transition-all">
-                        Billetterie
-                    </button>
-                    <button data-filter="ecommerce" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 transition-all">
-                        E-commerce
-                    </button>
-                    <button data-filter="maps" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 transition-all">
-                        Google Maps &amp; Web
-                    </button>
-                </div>
-
-                <!-- Grille des Projets -->
-                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
-                    <!-- Cartes injectées par JavaScript -->
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Section Contact -->
-        <section id="contact" class="py-20 md:py-28">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
-                    <!-- Coordonnées -->
-                    <div class="lg:col-span-5">
-                        <span class="text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Contact</span>
-                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-2 mb-4">
-                            Discutons de votre projet
-                        </h2>
-                        <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed mb-8">
-                            Besoin d'un site de billetterie, d'une boutique en ligne ou d'apparaître sur Google Maps à Nouakchott ? Contactez-moi directement ou utilisez le formulaire.
-                        </p>
-
-                        <div class="space-y-4">
-                            <!-- Email -->
-                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                                <div class="w-12 h-12 rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-envelope text-lg"></i>
-                                </div>
-                                <div class="min-w-0 flex-1">
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Email</p>
-                                    <a href="mailto:abdousamed39@gmail.com" class="text-sm sm:text-base font-semibold hover:text-brand-600 dark:hover:text-brand-400 transition-colors break-all">
-                                        abdousamed39@gmail.com
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- WhatsApp (avec bouton de copie, sans lien externe wa.me) -->
-                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                                <div class="w-12 h-12 rounded-xl bg-accent-500/10 text-accent-600 dark:text-accent-400 flex items-center justify-center shrink-0">
-                                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                                </div>
-                                <div class="min-w-0 flex-1">
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">WhatsApp</p>
-                                    <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">+222 41 17 60 23</p>
-                                </div>
-                                <button id="copy-whatsapp-btn" type="button"
-                                    class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-accent-500/15 hover:bg-accent-500 hover:text-white text-accent-700 dark:text-accent-400 transition-all shrink-0 flex items-center gap-1.5">
-                                    <i class="fa-regular fa-copy"></i> Copier
-                                </button>
-                            </div>
-
-                            <!-- Facebook -->
-                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                                <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                                    <i class="fa-brands fa-facebook-f text-lg"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Facebook</p>
-                                    <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">Abdou Samed</p>
-                                </div>
-                            </div>
-
-                            <!-- Localisation -->
-                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                                <div class="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-location-dot text-lg"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Localisation</p>
-                                    <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">Nouakchott, Mauritanie</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Formulaire de Contact -->
-                    <div class="lg:col-span-7">
-                        <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl">
-                            <form id="contact-form" class="space-y-5">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                    <div>
-                                        <label for="name" class="block text-sm font-medium mb-2">Votre nom</label>
-                                        <input type="text" id="name" name="name" required placeholder="Ex. Mohamed Ould..."
-                                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
-                                    </div>
-                                    <div>
-                                        <label for="email" class="block text-sm font-medium mb-2">Votre email ou téléphone</label>
-                                        <input type="text" id="email" name="email" required placeholder="email@exemple.com"
-                                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
-                                    </div>
-                                </div>
-                                <div>
-                                    <label for="service" class="block text-sm font-medium mb-2">Type de projet</label>
-                                    <select id="service" name="service"
-                                        class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
-                                        <option value="billetterie">Site de billetterie / Concert</option>
-                                        <option value="ecommerce">Boutique E-commerce</option>
-                                        <option value="maps">Positionnement Google Maps</option>
-                                        <option value="vitrine">Site vitrine / Maintenance</option>
-                                        <option value="autre">Autre demande</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="message" class="block text-sm font-medium mb-2">Votre message</label>
-                                    <textarea id="message" name="message" rows="5" required placeholder="Décrivez brièvement votre besoin, votre activité ou votre événement..."
-                                        class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all resize-none"></textarea>
-                                </div>
-
-                                <button type="submit" id="submit-btn"
-                                    class="w-full py-4 px-6 rounded-xl font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2 hover:-translate-y-0.5">
-                                    <span>Envoyer le message</span>
-                                    <i class="fa-solid fa-paper-plane text-sm"></i>
-                                </button>
-                            </form>
-
-                            <!-- Message de confirmation -->
-                            <div id="form-success" class="hidden mt-6 p-4 rounded-2xl bg-accent-500/10 border border-accent-500/30 text-accent-700 dark:text-accent-300 flex items-start gap-3">
-                                <i class="fa-solid fa-circle-check text-xl mt-0.5 shrink-0"></i>
-                                <div>
-                                    <p class="font-semibold">Merci ! Votre message a bien été envoyé.</p>
-                                    <p class="text-sm opacity-90 mt-0.5">Abdou Samed vous répondra très rapidement.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Pied de page -->
-    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
-            <p>© <span id="year">2026</span> <strong class="text-slate-700 dark:text-slate-200">Abdou Samed</strong> — Nouakchott, Mauritanie.</p>
-            <p>Développeur Web Freelance • Billetterie, E-commerce &amp; Google Maps</p>
-        </div>
-    </footer>
-
-    <!-- Fenêtre Modale de Détails du Projet -->
-    <div id="project-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div id="modal-backdrop" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
-        
-        <div class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col">
-            <div class="relative h-56 sm:h-64 bg-slate-200 dark:bg-slate-800 shrink-0">
-                <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
-                <button id="modal-close" type="button" aria-label="Fermer la fenêtre"
-                    class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-md transition-colors">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-                <span id="modal-category" class="absolute bottom-4 left-4 px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-semibold uppercase tracking-wider shadow"></span>
-            </div>
-
-            <div class="p-6 sm:p-8 overflow-y-auto">
-                <h3 id="modal-title" class="font-display text-2xl font-bold mb-3"></h3>
-                <p id="modal-description" class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6"></p>
-                
-                <div class="mb-6">
-                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Technologies &amp; Points clés</h4>
-                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
-                </div>
-
-                <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <a href="#contact" id="modal-contact-cta" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-white bg-brand-600 hover:bg-brand-700 transition-colors">
-                        <i class="fa-solid fa-envelope text-sm"></i> Demander un projet similaire
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Script JavaScript Principal -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Année dynamique dans le footer
-            document.getElementById('year').textContent = new Date().getFullYear();
-
-            // --- Mode Sombre / Mode Clair persistant ---
-            const themeToggleBtn = document.getElementById('theme-toggle');
-            const darkIcon = document.getElementById('theme-toggle-dark-icon');
-            const lightIcon = document.getElementById('theme-toggle-light-icon');
-            const htmlEl = document.documentElement;
-
-            if (localStorage.getItem('color-theme') === 'light') {
-                htmlEl.classList.remove('dark');
-                darkIcon.classList.remove('hidden');
-            } else {
-                htmlEl.classList.add('dark');
-                lightIcon.classList.remove('hidden');
-            }
-
-            themeToggleBtn.addEventListener('click', () => {
-                darkIcon.classList.toggle('hidden');
-                lightIcon.classList.toggle('hidden');
-
-                if (htmlEl.classList.contains('dark')) {
-                    htmlEl.classList.remove('dark');
-                    localStorage.setItem('color-theme', 'light');
-                } else {
-                    htmlEl.classList.add('dark');
-                    localStorage.setItem('color-theme', 'dark');
-                }
-            });
-
-            // --- Menu Mobile ---
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
-
-            function toggleMobileMenu() {
-                const isHidden = mobileMenu.classList.toggle('hidden');
-                mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
-            }
-
-            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        toggleMobileMenu();
-                    }
-                });
-            });
-
-            // --- Toast utilitaire ---
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toast-message');
-            let toastTimer;
-
-            function showToast(msg) {
-                toastMessage.textContent = msg;
-                toast.classList.remove('hidden');
-                toast.classList.add('flex');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.add('hidden');
-                    toast.classList.remove('flex');
-                }, 3200);
-            }
-
-            // --- Copier le numéro WhatsApp ---
-            const copyWhatsappBtn = document.getElementById('copy-whatsapp-btn');
-            copyWhatsappBtn.addEventListener('click', () => {
-                const number = '+222 41 17 60 23';
-                const tempInput = document.createElement('textarea');
-                tempInput.value = number;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                try {
-                    document.execCommand('copy');
-                    showToast('Numéro WhatsApp copié : +222 41 17 60 23');
-                } catch (err) {
-                    showToast('Numéro : +222 41 17 60 23');
-                }
-                document.body.removeChild(tempInput);
-            });
-
-            // --- Données des Projets ---
-            const projects = [
-                {
-                    id: 1,
-                    title: 'RIM Ticket',
-                    category: 'billetterie',
-                    categoryLabel: 'Billetterie',
-                    shortDesc: 'Plateforme de vente de billets de concerts et festivals à Nouakchott avec réservation rapide et billets QR Code.',
-                    fullDesc: 'Conception et développement de RIM Ticket, une solution complète de billetterie en ligne permettant aux organisateurs de concerts et festivals à Nouakchott de vendre leurs places en toute sécurité. Chaque acheteur reçoit instantanément un billet numérique muni d’un QR Code unique pour un contrôle rapide à l’entrée.',
-                    image: 'https://placehold.co/800x500/4f46e5/ffffff?text=RIM+Ticket+%7C+Billetterie',
-                    tags: ['Billetterie', 'QR Code', 'React', 'Node.js', 'MySQL']
-                },
-                {
-                    id: 2,
-                    title: 'Mauritanie Shop',
-                    category: 'ecommerce',
-                    categoryLabel: 'E-commerce',
-                    shortDesc: 'Boutique en ligne multi-catégories avec panier dynamique, suivi de commande et paiement mobile/à la livraison.',
-                    fullDesc: 'Développement d’une plateforme e-commerce complète pensée pour le marché mauritanien. Navigation fluide sur mobile, gestion de panier dynamique, suivi de l’état des commandes et intégration des options de paiement mobile ainsi que du paiement à la livraison.',
-                    image: 'https://placehold.co/800x500/7c3aed/ffffff?text=Mauritanie+Shop',
-                    tags: ['E-commerce', 'PHP / Laravel', 'MySQL', 'Paiement Mobile']
-                },
-                {
-                    id: 3,
-                    title: 'Visibilité Locale Nouakchott',
-                    category: 'maps',
-                    categoryLabel: 'Google Maps & Web',
-                    shortDesc: 'Positionnement et optimisation de fiches Google Maps (itinéraires, horaires, photos, avis) pour commerces et restaurants locaux.',
-                    fullDesc: 'Accompagnement de plusieurs commerces, boutiques et restaurants à Nouakchott pour leur ajout et optimisation complète sur Google Maps et Google Business Profile. Résultat : une localisation précise, des horaires à jour, des photos attractives et plus de visites en magasin.',
-                    image: 'https://placehold.co/800x500/059669/ffffff?text=Google+Maps+Nouakchott',
-                    tags: ['Google Maps', 'Google Business Profile', 'SEO Local']
-                },
-                {
-                    id: 4,
-                    title: 'EventPass Live',
-                    category: 'billetterie',
-                    categoryLabel: 'Billetterie',
-                    shortDesc: 'Système de gestion d’entrées et de billetterie pour événements culturels et soirées.',
-                    fullDesc: 'Application web dédiée aux événements culturels, conférences et soirées privées. Tableau de bord en temps réel des ventes, catégories de billets (Standard, VIP), et interface de validation des entrées par QR Code.',
-                    image: 'https://placehold.co/800x500/312e81/ffffff?text=EventPass+Live',
-                    tags: ['Billetterie', 'QR Code', 'JavaScript', 'Responsive']
-                },
-                {
-                    id: 5,
-                    title: 'Élégance Mode',
-                    category: 'ecommerce',
-                    categoryLabel: 'E-commerce',
-                    shortDesc: 'Site e-commerce de prêt-à-porter et accessoires avec filtres de taille et de couleur.',
-                    fullDesc: 'Boutique en ligne élégante dédiée à la mode et aux accessoires. Mise en place de galeries photos nettes, de filtres rapides par taille, couleur et catégorie, ainsi qu’un processus de commande simplifié pour mobile.',
-                    image: 'https://placehold.co/800x500/be123c/ffffff?text=Elegance+Mode',
-                    tags: ['E-commerce', 'HTML5', 'CSS3', 'JavaScript']
-                },
-                {
-                    id: 6,
-                    title: 'Cabinet Al-Falah',
-                    category: 'maps',
-                    categoryLabel: 'Google Maps & Web',
-                    shortDesc: 'Site vitrine professionnel avec carte interactive et prise de rendez-vous en ligne.',
-                    fullDesc: 'Création d’un site vitrine sobre et rassurant pour un cabinet professionnel, incluant une fiche Google Maps optimisée, une carte interactive pour trouver facilement l’adresse et un formulaire de prise de rendez-vous.',
-                    image: 'https://placehold.co/800x500/0f172a/38bdf8?text=Cabinet+Al-Falah',
-                    tags: ['Site Vitrine', 'Google Maps', 'Responsive Design']
-                }
-            ];
-
-            const projectsGrid = document.getElementById('projects-grid');
-            const filterBtns = document.querySelectorAll('.filter-btn');
-
-            function renderProjects(filter = 'tous') {
-                projectsGrid.innerHTML = '';
-                const filtered = filter === 'tous'
-                    ? projects
-                    : projects.filter(p => p.category === filter);
-
-                filtered.forEach(project => {
-                    const card = document.createElement('article');
-                    card.className = 'group bg-slate-50 dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-brand-500/40 dark:hover:border-brand-500/40 transition-all duration-300 cursor-pointer flex flex-col';
-                    card.innerHTML = `
-                        <div class="relative overflow-hidden h-52 bg-slate-200 dark:bg-slate-800">
-                            <img src="${project.image}" alt="${project.title}"
-                                 onerror="this.src='https://placehold.co/800x500/1e293b/f8fafc?text=Projet'"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-slate-900/75 text-white text-xs font-medium backdrop-blur-sm">
-                                ${project.categoryLabel}
-                            </span>
-                        </div>
-                        <div class="p-6 flex flex-col flex-1">
-                            <h3 class="font-display text-xl font-bold mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                                ${project.title}
-                            </h3>
-                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4 flex-1">
-                                ${project.shortDesc}
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                ${project.tags.slice(0, 3).map(tag => `
-                                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium">
-                                        ${tag}
-                                    </span>
-                                `).join('')}
-                            </div>
-                            <div class="text-sm font-semibold text-brand-600 dark:text-brand-400 inline-flex items-center gap-1.5 pt-3 border-t border-slate-200/70 dark:border-slate-800">
-                                Voir les détails <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
-                            </div>
-                        </div>
-                    `;
-                    card.addEventListener('click', () => openModal(project));
-                    projectsGrid.appendChild(card);
-                });
-            }
-
-            renderProjects('tous');
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => {
-                        b.classList.remove('active', 'bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/20');
-                        b.classList.add('bg-slate-50', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
-                    });
-                    btn.classList.add('active', 'bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/20');
-                    btn.classList.remove('bg-slate-50', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
-                    renderProjects(btn.dataset.filter);
-                });
-            });
-
-            // --- Modale de Projet ---
-            const modal = document.getElementById('project-modal');
-            const modalBackdrop = document.getElementById('modal-backdrop');
-            const modalClose = document.getElementById('modal-close');
-            const modalContactCta = document.getElementById('modal-contact-cta');
-            const modalImage = document.getElementById('modal-image');
-            const modalCategory = document.getElementById('modal-category');
-            const modalTitle = document.getElementById('modal-title');
-            const modalDescription = document.getElementById('modal-description');
-            const modalTags = document.getElementById('modal-tags');
-
-            function openModal(project) {
-                modalImage.src = project.image;
-                modalImage.alt = project.title;
-                modalCategory.textContent = project.categoryLabel;
-                modalTitle.textContent = project.title;
-                modalDescription.textContent = project.fullDesc;
-
-                modalTags.innerHTML = project.tags.map(tag => `
-                    <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium">
-                        ${tag}
-                    </span>
-                `).join('');
-
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.body.classList.add('overflow-hidden');
-            }
-
-            function closeModal() {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                document.body.classList.remove('overflow-hidden');
-            }
-
-            modalClose.addEventListener('click', closeModal);
-            modalBackdrop.addEventListener('click', closeModal);
-            modalContactCta.addEventListener('click', closeModal);
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-                    closeModal();
-                }
-            });
-
-            // --- Formulaire de Contact ---
-            const contactForm = document.getElementById('contact-form');
-            const formSuccess = document.getElementById('form-success');
-            const submitBtn = document.getElementById('submit-btn');
-
-            contactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const originalContent = submitBtn.innerHTML;
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Envoi en cours...</span>';
-
-                setTimeout(() => {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = originalContent;
-                    contactForm.reset();
-                    formSuccess.classList.remove('hidden');
-
-                    setTimeout(() => {
-                        formSuccess.classList.add('hidden');
-                    }, 7000);
-                }, 700);
-            });
-
-            // --- Animations fluides au défilement ---
-            const revealElements = document.querySelectorAll('.reveal');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12 });
-
-            revealElements.forEach(el => observer.observe(el));
-        });
-    </script>
-</body>
-</html>
-```
+                    <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500/60 dark:hover:border-brand-500/60 transition-all hover:-translate-y-1 shadow-sm hover:shadow-xl flex flex-col"><div class="w-14 h-14 rounded-2xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-6"><i class="fa-solid fa-ticket text-2xl"></i></div><h3 class="font-display text-lg font-bold mb-3">Billetterie &amp; Événements</h3><p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1">Vente de billets de concerts, réservations en ligne et génération de billets numériques avec QR Code unique.</p></div>
+                    <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-violet-500/60 dark:hover:border-violet-500/60 transition-all hover:-translate-y-1 shadow-sm hover:shadow-xl flex flex-col"><div class="w-14 h-14 rounded-2xl bg-violet-600/10 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-6"><i class="fa-solid fa-cart-shopping text-2xl"></i></div><h3 class="font-display text-lg font-bold mb-3">Boutiques E-commerce</h3><p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1">Sites de vente en ligne complets avec panier dynamique, gestion des commandes et paiement mobile ou à la livraison.</p></div>
+                    <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-accent-500/60 dark:hover:border-accent-500/60 transition-all hover:-translate-y-1 shadow-sm hover:shadow-xl flex flex-col"><div class="w-14 h-14 rounded-2xl bg-accent-500/10 text-accent-600 dark:text-accent-400 flex items-center justify-center mb-6"><i class="fa-solid fa-map-location-dot text-2xl"></i></div><h3 class="font-display text-lg font-bold mb-3">Positionnement Google Maps</h3><p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1">Ajout et optimisation d'entreprises, boutiques et restaurants sur Google Maps pour attirer davantage de clients locaux.</p></div>
+                    <div class="p-
