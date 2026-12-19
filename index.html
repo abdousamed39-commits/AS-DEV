@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abdou Samed — Développeur Web Freelance | Nouakchott</title>
-    
+
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Polices Google Fonts : Inter & Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Icônes Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -43,10 +43,10 @@
                     }
                 }
             }
-        }
+        };
     </script>
 
-    <!-- Styles personnalisés pour les animations au défilement -->
+    <!-- Styles personnalisés pour les animations et effets visuels -->
     <style>
         .reveal {
             opacity: 0;
@@ -58,14 +58,15 @@
             transform: translateY(0);
         }
         .hero-glow {
-            background: radial-gradient(circle at 50% 40%, rgba(99, 102, 241, 0.18), transparent 65%);
+            background: radial-gradient(circle at 50% 35%, rgba(99, 102, 241, 0.18), transparent 65%);
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
     <!-- Notification Toast (copie de numéro / actions) -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-2xl border border-slate-700/50 dark:border-slate-200 transition-all">
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-2xl border border-slate-700/50 dark:border-slate-200 transition-all">
         <i class="fa-solid fa-circle-check text-accent-400 dark:text-accent-600 text-base"></i>
         <span id="toast-message">Numéro copié dans le presse-papiers !</span>
     </div>
@@ -93,7 +94,7 @@
                 </nav>
 
                 <!-- Actions : Mode Sombre/Clair + Bouton Contact + Menu Mobile -->
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
                     <button id="theme-toggle" type="button" aria-label="Basculer entre mode sombre et clair"
                         class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-brand-500">
                         <i id="theme-toggle-dark-icon" class="fa-solid fa-moon text-base hidden"></i>
@@ -104,7 +105,7 @@
                         Me contacter
                     </a>
 
-                    <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu mobile"
+                    <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu mobile" aria-expanded="false"
                         class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                         <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
                     </button>
@@ -123,7 +124,7 @@
 
     <main>
         <!-- 2. Section Héros -->
-        <section id="accueil" class="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden hero-glow">
+        <section id="accueil" class="relative pt-28 pb-20 md:pt-40 md:pb-28 overflow-hidden hero-glow">
             <!-- Formes décoratives floues -->
             <div class="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
                 <div class="absolute top-20 left-1/4 w-72 h-72 md:w-96 md:h-96 bg-brand-500/15 dark:bg-brand-500/10 rounded-full blur-3xl"></div>
@@ -163,17 +164,17 @@
 
                 <!-- Points forts en bas du Héros -->
                 <div class="mt-16 pt-10 border-t border-slate-200/70 dark:border-slate-800/70 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
-                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60">
+                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60">
                         <i class="fa-solid fa-ticket text-2xl text-brand-500 mb-2"></i>
                         <span class="font-semibold text-sm text-slate-900 dark:text-white">Billetterie &amp; QR Code</span>
                         <span class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Concerts, festivals &amp; soirées</span>
                     </div>
-                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60">
+                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60">
                         <i class="fa-solid fa-bag-shopping text-2xl text-violet-500 mb-2"></i>
                         <span class="font-semibold text-sm text-slate-900 dark:text-white">Boutiques E-commerce</span>
                         <span class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Vente en ligne &amp; panier fluide</span>
                     </div>
-                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60">
+                    <div class="flex flex-col items-center p-4 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60">
                         <i class="fa-solid fa-map-location-dot text-2xl text-accent-500 mb-2"></i>
                         <span class="font-semibold text-sm text-slate-900 dark:text-white">Google Maps &amp; SEO Local</span>
                         <span class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Positionnement à Nouakchott</span>
@@ -186,22 +187,24 @@
         <section id="a-propos" class="py-20 md:py-28 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
-                    <!-- Visuel Profil -->
+                    <!-- Carte Profil avec photo-profil.jpg -->
                     <div class="lg:col-span-5 flex justify-center">
                         <div class="relative w-full max-w-sm">
                             <div class="absolute -inset-3 bg-gradient-to-tr from-brand-500 to-accent-500 rounded-3xl opacity-20 blur-xl"></div>
                             <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl bg-slate-100 dark:bg-slate-800 aspect-[4/5]">
-                                <img src="photo-profil.jpg" 
+                                <img src="photo-profil.jpg"
                                      alt="Abdou Samed — Développeur Web Freelance à Nouakchott"
-                                     onerror="this.src='https://placehold.co/600x750/1e293b/f8fafc?text=Developpeur+Web'"
-                                     class="w-full h-full object-cover">
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x750/1e293b/f8fafc?text=Abdou+Samed';"
+                                     class="w-full h-full object-cover object-top">
+                                <!-- Dégradé léger pour la lisibilité du badge -->
+                                <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent pointer-events-none"></div>
                                 <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/60 dark:border-slate-700/60 shadow-lg flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
                                         <i class="fa-solid fa-location-dot text-lg"></i>
                                     </div>
-                                    <div>
-                                        <p class="text-sm font-bold text-slate-900 dark:text-white">Nouakchott, Mauritanie</p>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400">Développeur Web Freelance</p>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold text-slate-900 dark:text-white truncate">Abdou Samed</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Nouakchott, Mauritanie • Freelance</p>
                                     </div>
                                 </div>
                             </div>
@@ -257,7 +260,4 @@
                                 <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
                                     <i class="fa-solid fa-qrcode text-brand-400"></i> Billetterie &amp; QR Code
                                 </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
-                                    <i class="fa-solid fa-map-pin text-rose-500"></i> Google Maps &amp; SEO Local
-                                </span>
-                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-sl
+                                <span class="inline-flex items-center ga
