@@ -392,8 +392,8 @@
                         </div>
                         <div class="p-6">
                             <h3 class="font-display text-xl font-bold mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Maps Local Nouakchott</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Positionnement et optimisation de fiches Google Maps pour commerces, restaurants et cliniques locales.</p>
-                            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 inline-flex items-center gap-1.5">Voir les détails <i class="fa-solid fa-arrow-right"></i></span>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Exemple concret de positionnement sur Google Maps à Nouakchott pour faciliter l'itinéraire client.</p>
+                            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 inline-flex items-center gap-1.5">Voir l'exemple Maps <i class="fa-solid fa-arrow-right"></i></span>
                         </div>
                     </article>
 
@@ -413,17 +413,34 @@
             </div>
         </section>
 
-        <!-- Modale Projet -->
-        <div id="project-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
-            <div class="relative w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl">
+        <!-- Modale Projet (avec carte Google Maps optionnelle) -->
+        <div id="project-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+            <div class="relative w-full max-w-lg my-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl">
                 <button id="close-modal" type="button" aria-label="Fermer la fenêtre"
                     class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
                 <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-brand-600/10 text-brand-600 dark:text-brand-400 text-xs font-semibold mb-3"></span>
-                <h3 id="modal-title" class="font-display text-2xl font-bold mb-3"></h3>
-                <p id="modal-desc" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-5"></p>
-                <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
+                <h3 id="modal-title" class="font-display text-2xl font-bold mb-2"></h3>
+                <p id="modal-desc" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-4"></p>
+
+                <!-- Conteneur carte Google Maps (affiché si mapEmbedSrc est renseigné) -->
+                <div id="modal-map-wrap" class="hidden mb-5 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">
+                    <iframe id="modal-map-frame"
+                        title="Exemple de localisation Google Maps à Nouakchott"
+                        class="w-full h-56 sm:h-64 border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <div id="modal-tags" class="flex flex-wrap gap-2 mb-5"></div>
+
+                <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer"
+                    class="hidden items-center justify-center gap-2 w-full px-6 py-3 mb-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    Voir sur Google Maps
+                </a>
+
                 <a href="#contact" id="modal-cta" class="inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-colors">
                     Commander un projet similaire
                 </a>
@@ -463,278 +480,4 @@
                                     </div>
                                     <div class="min-w-0">
                                         <p class="text-xs text-slate-500 dark:text-slate-400">WhatsApp / Appel</p>
-                                        <p class="text-sm font-semibold truncate">+222 41 17 60 23</p>
-                                    </div>
-                                </a>
-                                <button id="copy-whatsapp" type="button" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 shrink-0">
-                                    Copier
-                                </button>
-                            </div>
-
-                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                                <div class="w-11 h-11 rounded-xl bg-blue-600/10 text-blue-500 flex items-center justify-center shrink-0">
-                                    <i class="fa-brands fa-facebook-f text-lg"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400">Facebook</p>
-                                    <p class="text-sm font-semibold">Abdou Samed</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                                <div class="w-11 h-11 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-location-dot text-lg"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400">Localisation</p>
-                                    <p class="text-sm font-semibold">Nouakchott, Mauritanie</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7">
-                        <form id="contact-form" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="name" class="block text-sm font-medium mb-1.5">Votre nom</label>
-                                    <input id="name" type="text" required placeholder="Ex. Mohamed Salem"
-                                        class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                </div>
-                                <div>
-                                    <label for="email" class="block text-sm font-medium mb-1.5">Votre e-mail ou WhatsApp</label>
-                                    <input id="email" type="text" required placeholder="exemple@mail.com"
-                                        class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="service" class="block text-sm font-medium mb-1.5">Type de besoin</label>
-                                <select id="service"
-                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                    <option>Site de billetterie / concert</option>
-                                    <option>Boutique e-commerce / vente en ligne</option>
-                                    <option>Positionnement Google Maps</option>
-                                    <option>Site vitrine / autre projet web</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label for="message" class="block text-sm font-medium mb-1.5">Message</label>
-                                <textarea id="message" rows="4" required placeholder="Décrivez brièvement votre projet..."
-                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-600/25 transition-all">
-                                Envoyer la demande
-                            </button>
-
-                            <p id="form-success" class="hidden text-sm font-medium text-accent-600 dark:text-accent-400 bg-accent-500/10 border border-accent-500/25 rounded-xl p-4">
-                                Merci ! Votre message a bien été préparé. Vous pouvez aussi m'écrire directement sur WhatsApp au <strong>+222 41 17 60 23</strong> ou à <strong>abdousamed39@gmail.com</strong>.
-                            </p>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-center text-sm text-slate-500 dark:text-slate-400">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>© <span id="year"></span> Abdou Samed — Développeur Web Freelance, Nouakchott.</p>
-            <div class="flex items-center gap-5">
-                <a href="#a-propos" class="hover:text-brand-500">À propos</a>
-                <a href="#services" class="hover:text-brand-500">Services</a>
-                <a href="#projets" class="hover:text-brand-500">Projets</a>
-                <a href="#contact" class="hover:text-brand-500">Contact</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Bouton flottant Appel/WhatsApp -->
-    <a href="tel:+22241176023" aria-label="Appeler Abdou Samed"
-        class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center text-2xl transition-transform hover:scale-105">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
-    <!-- Scripts interactifs -->
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        const htmlEl = document.documentElement;
-        const themeToggle = document.getElementById('theme-toggle');
-        const darkIcon = document.getElementById('theme-toggle-dark-icon');
-        const lightIcon = document.getElementById('theme-toggle-light-icon');
-
-        function applyTheme(theme) {
-            if (theme === 'light') {
-                htmlEl.classList.remove('dark');
-                darkIcon.classList.remove('hidden');
-                lightIcon.classList.add('hidden');
-            } else {
-                htmlEl.classList.add('dark');
-                lightIcon.classList.remove('hidden');
-                darkIcon.classList.add('hidden');
-            }
-        }
-
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        applyTheme(savedTheme);
-
-        themeToggle.addEventListener('click', () => {
-            const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
-            localStorage.setItem('theme', nextTheme);
-            applyTheme(nextTheme);
-        });
-
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileIcon = document.getElementById('mobile-menu-icon');
-
-        mobileBtn.addEventListener('click', () => {
-            const isOpen = !mobileMenu.classList.contains('hidden');
-            mobileMenu.classList.toggle('hidden', isOpen);
-            mobileBtn.setAttribute('aria-expanded', String(!isOpen));
-            mobileIcon.className = isOpen ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
-        });
-
-        document.querySelectorAll('.mobile-link').forEach((link) => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileBtn.setAttribute('aria-expanded', 'false');
-                mobileIcon.className = 'fa-solid fa-bars text-lg';
-            });
-        });
-
-        const toast = document.getElementById('toast');
-        const toastMsg = document.getElementById('toast-message');
-        function showToast(msg) {
-            toastMsg.textContent = msg;
-            toast.classList.remove('hidden');
-            toast.classList.add('flex');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex');
-            }, 2600);
-        }
-
-        document.getElementById('copy-whatsapp').addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText('+222 41 17 60 23');
-                showToast('Numéro WhatsApp copié : +222 41 17 60 23');
-            } catch {
-                showToast('Numéro : +222 41 17 60 23');
-            }
-        });
-
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const projectCards = document.querySelectorAll('.project-card');
-        filterBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const filter = btn.dataset.filter;
-                filterBtns.forEach((b) => {
-                    b.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all';
-                });
-                btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all';
-
-                projectCards.forEach((card) => {
-                    const match = filter === 'all' || card.dataset.category === filter;
-                    card.classList.toggle('hidden', !match);
-                });
-            });
-        });
-
-        const projectsData = {
-            'rim-ticket': {
-                category: 'Billetterie',
-                title: 'RIM Ticket',
-                desc: 'Plateforme web dédiée à la vente de billets de concerts, festivals et spectacles à Nouakchott, avec sélection de places et génération de billets QR Code.',
-                tags: ['Billetterie', 'QR Code', 'Mobile First', 'Gestion Organisateur']
-            },
-            'mauritanie-shop': {
-                category: 'E-commerce',
-                title: 'Mauritanie Shop',
-                desc: 'Boutique en ligne complète permettant d’exposer des produits, gérer un panier dynamique et recevoir des commandes locales avec livraison.',
-                tags: ['E-commerce', 'Panier', 'Commandes', 'Responsive']
-            },
-            'eventpass-live': {
-                category: 'Billetterie',
-                title: 'EventPass Live',
-                desc: 'Solution légère pour les soirées, conférences et événements privés avec contrôle rapide des entrées et suivi des participants.',
-                tags: ['Événements', 'Check-in', 'QR Code', 'Web App']
-            },
-            'elegance-mode': {
-                category: 'E-commerce',
-                title: 'Élégance Mode',
-                desc: 'Vitrine marchande pensée pour les boutiques de mode et accessoires avec filtres de tailles, couleurs et envoi rapide de commande.',
-                tags: ['Mode', 'Catalogue', 'Filtres', 'UX']
-            },
-            'maps-local-nktt': {
-                category: 'Web & Maps',
-                title: 'Maps Local Nouakchott',
-                desc: 'Mise en place, structuration et optimisation de fiches Google Maps pour aider les clients à trouver facilement un commerce ou un service à Nouakchott.',
-                tags: ['Google Maps', 'SEO Local', 'Itinéraire', 'Visibilité']
-            },
-            'dashboard-ventes': {
-                category: 'Web & Maps',
-                title: 'Dashboard Ventes Pro',
-                desc: 'Interface d’administration claire pour suivre les ventes, les billets réservés, les stocks et les indicateurs clés au quotidien.',
-                tags: ['Dashboard', 'Statistiques', 'Stocks', 'Admin']
-            }
-        };
-
-        const modal = document.getElementById('project-modal');
-        const closeModalBtn = document.getElementById('close-modal');
-        const modalCategory = document.getElementById('modal-category');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDesc = document.getElementById('modal-desc');
-        const modalTags = document.getElementById('modal-tags');
-        const modalCta = document.getElementById('modal-cta');
-
-        projectCards.forEach((card) => {
-            card.addEventListener('click', () => {
-                const data = projectsData[card.dataset.project];
-                if (!data) return;
-                modalCategory.textContent = data.category;
-                modalTitle.textContent = data.title;
-                modalDesc.textContent = data.desc;
-                modalTags.innerHTML = data.tags.map((t) =>
-                    `<span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium">${t}</span>`
-                ).join('');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            });
-        });
-
-        function closeModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-        closeModalBtn.addEventListener('click', closeModal);
-        modalCta.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-        });
-
-        document.getElementById('contact-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            document.getElementById('form-success').classList.remove('hidden');
-            showToast('Message prêt — contactez aussi WhatsApp si besoin.');
-        });
-
-        const reveals = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        reveals.forEach((el) => observer.observe(el));
-        setTimeout(() => reveals.forEach((el) => el.classList.add('visible')), 400);
-    </script>
-</body>
-</html>
+            
