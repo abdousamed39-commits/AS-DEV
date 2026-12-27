@@ -252,20 +252,17 @@
       <h3 id="modal-title" class="font-display text-2xl font-bold mb-2"></h3>
       <p id="modal-desc" class="text-sm text-slate-500 dark:text-slate-400 mb-5"></p>
 
-      <!-- CASE BILLETTERIE : KO-LIGGEY SHOW -->
+      <!-- CASE BILLETTERIE : KO-LIGGEY SHOW (VIDEO koliggey.mp4) -->
       <div id="box-billetterie" class="hidden rounded-2xl border-2 border-brand-500/40 bg-slate-50 dark:bg-slate-800/50 p-4 mb-5">
         <p class="font-bold text-sm mb-1">Ko-Liggey Show — Sam 26 Déc 2026 • Stade Olympique</p>
         <p class="text-xs text-slate-500 mb-3" data-i18n="ko_sub">Billetterie Officielle • 200 MRU Standard / 500 MRU VIP</p>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <img src="ko1.jpg" alt="Ko-Liggey 1" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
-          <img src="ko3.jpg" alt="Ko-Liggey 3" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
-          <img src="ko4.jpg" alt="Ko-Liggey 4" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
-          <img src="ko5.jpg" alt="Ko-Liggey 5" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
-          <img src="ko6.jpg" alt="Ko-Liggey 6" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
-          <img src="ko7.jpg" alt="Ko-Liggey 7" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
-          <img src="ko8.jpg" alt="Ko-Liggey 8" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
+        <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-black">
+          <video id="ko-video" src="koliggey.mp4" controls playsinline preload="metadata" class="w-full max-h-80 object-contain"></video>
         </div>
         <a href="https://ko-liggey-show.pages.dev" target="_blank" rel="noopener noreferrer" data-i18n="ko_btn" class="block text-center mt-4 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">Voir le site Ko-Liggey Show →</a>
+        <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-2">
+          <a href="https://ko-liggey-show.pages.dev" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-400" dir="ltr">https://ko-liggey-show.pages.dev</a>
+        </p>
       </div>
 
       <!-- CASE E-COMMERCE : MAURITANIE SHOP (VIDEO vera.mp4 + LIEN my-cosmi.pages.dev) -->
@@ -301,12 +298,6 @@
 
       <a href="#contact" id="modal-cta" data-i18n="modal_cta" class="block text-center w-full px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition">Commander un projet similaire</a>
     </div>
-  </div>
-
-  <!-- LIGHTBOX -->
-  <div id="lightbox" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
-    <button id="close-lightbox" class="absolute top-5 end-5 w-10 h-10 rounded-full bg-white/15 text-white hover:bg-white/30 text-xl">✕</button>
-    <img id="lightbox-img" src="" alt="Aperçu" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain">
   </div>
 
   <script>
@@ -443,6 +434,7 @@
     // Modale projets
     const modal = document.getElementById('project-modal');
     const shopVideo = document.getElementById('shop-video');
+    const koVideo = document.getElementById('ko-video');
     const projectData = {
       'rim-ticket': { key: 'p1', box: 'billetterie' },
       'mauritanie-shop': { key: 'p2', box: 'ecommerce' },
@@ -459,30 +451,19 @@
         document.getElementById('box-ecommerce').classList.toggle('hidden', d.box !== 'ecommerce');
         document.getElementById('box-maps').classList.toggle('hidden', d.box !== 'maps');
         if (shopVideo && d.box !== 'ecommerce') { shopVideo.pause(); }
+        if (koVideo && d.box !== 'billetterie') { koVideo.pause(); }
         modal.classList.remove('hidden'); modal.classList.add('flex');
       });
     });
     const closeModal = () => {
       if (shopVideo) { shopVideo.pause(); shopVideo.currentTime = 0; }
+      if (koVideo) { koVideo.pause(); koVideo.currentTime = 0; }
       modal.classList.add('hidden'); modal.classList.remove('flex');
     };
     document.getElementById('close-modal').addEventListener('click', closeModal);
     document.getElementById('modal-cta').addEventListener('click', closeModal);
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-
-    // Lightbox images
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    document.querySelectorAll('.lightbox-img').forEach(img => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightbox.classList.remove('hidden'); lightbox.classList.add('flex');
-      });
-    });
-    const closeLightbox = () => { lightbox.classList.add('hidden'); lightbox.classList.remove('flex'); };
-    document.getElementById('close-lightbox').addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeModal(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
     // Copier email
     document.getElementById('copy-email').addEventListener('click', () => {
