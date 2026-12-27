@@ -69,6 +69,7 @@
       </div>
     </div>
   </header>
+
   <main>
     <!-- HERO -->
     <section id="accueil" class="relative pt-28 pb-20 md:pt-36 md:pb-28 text-center hero-glow">
@@ -133,7 +134,181 @@
             <h3 class="font-bold text-lg" data-i18n="srv3_t">Google Maps &amp; SEO Local</h3>
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" data-i18n="srv3_d">Positionnement précis sur Google Maps à Nouakchott.</p>
           </div>
-          <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:
+          <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-violet-500 transition shadow-sm">
+            <i class="fa-solid fa-laptop-code text-2xl text-violet-500 mb-4"></i>
+            <h3 class="font-bold text-lg" data-i18n="srv4_t">Sites Vitrines &amp; Web</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" data-i18n="srv4_d">Sites responsives, rapides et déployés sur mesure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="projets" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 reveal">
+        <div class="flex flex-col md:flex-row justify-between md:items-end gap-4 mb-10">
+          <div>
+            <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider" data-i18n="proj_tag">Portfolio</span>
+            <h2 class="font-display text-3xl font-bold mt-2" data-i18n="proj_title">Projets &amp; réalisations</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-filter="all" data-i18n="f_all" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white transition">Tous</button>
+            <button data-filter="billetterie" data-i18n="f_tick" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Billetterie</button>
+            <button data-filter="ecommerce" data-i18n="f_ecom" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">E-commerce</button>
+            <button data-filter="web" data-i18n="f_web" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Web &amp; Maps</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid md:grid-cols-3 gap-7">
+          <article data-category="billetterie" data-project="rim-ticket" class="project-card group cursor-pointer rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 overflow-hidden transition hover:-translate-y-1 shadow-sm">
+            <div class="h-44 bg-gradient-to-br from-brand-600 to-violet-700 p-6 flex items-end justify-between text-white">
+              <span class="text-xs px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm" data-i18n="p1_cat">Billetterie</span>
+              <i class="fa-solid fa-ticket text-4xl group-hover:scale-110 transition"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-bold" data-i18n="p1_title">Vente des billets des concerts</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" data-i18n="p1_desc">Vente de billets de concerts à Nouakchott avec QR Code. Cliquez pour voir Ko-Liggey Show.</p>
+              <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-sm font-semibold text-brand-600">
+                <span data-i18n="see_details">Voir les détails</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="ecommerce" data-project="mauritanie-shop" class="project-card group cursor-pointer rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 overflow-hidden transition hover:-translate-y-1 shadow-sm">
+            <div class="h-44 bg-gradient-to-br from-emerald-600 to-teal-700 p-6 flex items-end justify-between text-white">
+              <span class="text-xs px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm" data-i18n="p2_cat">E-commerce</span>
+              <i class="fa-solid fa-bag-shopping text-4xl group-hover:scale-110 transition"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-bold" data-i18n="p2_title">Mauritanie Shop</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" data-i18n="p2_desc">Boutique en ligne multi-catégories et suivi de commande.</p>
+              <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-sm font-semibold text-emerald-500">
+                <span data-i18n="see_details">Voir les détails</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="web" data-project="maps-local-nktt" class="project-card group cursor-pointer rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 overflow-hidden transition hover:-translate-y-1 shadow-sm">
+            <div class="h-44 bg-gradient-to-br from-sky-600 to-indigo-700 p-6 flex items-end justify-between text-white">
+              <span class="text-xs px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm" data-i18n="p3_cat">Web &amp; Maps</span>
+              <i class="fa-solid fa-map-location-dot text-4xl group-hover:scale-110 transition"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-bold" data-i18n="p3_title">Maps Local Nouakchott</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" data-i18n="p3_desc">Exemple concret sur Google Maps. Cliquez pour voir ARNIAM.</p>
+              <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-sm font-semibold text-sky-500">
+                <span data-i18n="see_details">Voir les détails</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-20">
+      <div class="max-w-4xl mx-auto px-4 reveal">
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 sm:p-10 shadow-lg text-center">
+          <h2 class="font-display text-3xl font-bold" data-i18n="contact_title">Parlons de votre projet</h2>
+          <p class="text-slate-500 dark:text-slate-400 mt-3 flex flex-wrap items-center justify-center gap-3 text-sm sm:text-base">
+            <button id="copy-email" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-slate-700 transition">
+              <i class="fa-regular fa-envelope text-brand-600"></i>
+              <span>abdousamed39@gmail.com</span>
+              <i class="fa-regular fa-copy text-xs opacity-60"></i>
+            </button>
+            <a href="tel:+22241176023" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 transition">
+              <i class="fa-solid fa-phone text-emerald-500"></i>
+              <span dir="ltr">+222 41 17 60 23</span>
+            </a>
+          </p>
+          <p id="copy-msg" class="text-xs text-emerald-600 font-semibold mt-2 hidden" data-i18n="email_copied">Email copié !</p>
+
+          <form id="wa-form" class="mt-8 grid sm:grid-cols-2 gap-4 text-start">
+            <input id="wa-name" type="text" required data-i18n-placeholder="ph_name" placeholder="Votre nom" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-brand-500 outline-none">
+            <input id="wa-service" type="text" data-i18n-placeholder="ph_service" placeholder="Type de projet (Billetterie, E-commerce...)" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-brand-500 outline-none">
+            <textarea id="wa-msg" rows="3" required data-i18n-placeholder="ph_msg" placeholder="Décrivez brièvement votre besoin..." class="sm:col-span-2 w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-brand-500 outline-none"></textarea>
+            <button type="submit" class="sm:col-span-2 inline-flex items-center justify-center gap-2 px-6 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-semibold transition shadow-lg shadow-emerald-600/20">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span data-i18n="btn_wa">Envoyer sur WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">
+    © 2026 Abdou Samed — Nouakchott, Mauritanie
+  </footer>
+
+  <!-- MODALE PROJET -->
+  <div id="project-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+    <div class="relative w-full max-w-2xl my-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl">
+      <button id="close-modal" class="absolute top-5 end-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-red-500 hover:text-white transition">✕</button>
+      <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-brand-600/10 text-brand-600 text-xs font-semibold mb-3"></span>
+      <h3 id="modal-title" class="font-display text-2xl font-bold mb-2"></h3>
+      <p id="modal-desc" class="text-sm text-slate-500 dark:text-slate-400 mb-5"></p>
+
+      <!-- CASE BILLETTERIE : KO-LIGGEY SHOW -->
+      <div id="box-billetterie" class="hidden rounded-2xl border-2 border-brand-500/40 bg-slate-50 dark:bg-slate-800/50 p-4 mb-5">
+        <p class="font-bold text-sm mb-1">Ko-Liggey Show — Sam 26 Déc 2026 • Stade Olympique</p>
+        <p class="text-xs text-slate-500 mb-3" data-i18n="ko_sub">Billetterie Officielle • 200 MRU Standard / 500 MRU VIP</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <img src="ko1.jpg" alt="Ko-Liggey 1" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
+          <img src="ko3.jpg" alt="Ko-Liggey 3" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
+          <img src="ko4.jpg" alt="Ko-Liggey 4" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
+          <img src="ko5.jpg" alt="Ko-Liggey 5" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
+          <img src="ko6.jpg" alt="Ko-Liggey 6" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
+          <img src="ko7.jpg" alt="Ko-Liggey 7" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
+          <img src="ko8.jpg" alt="Ko-Liggey 8" class="lightbox-img cursor-zoom-in w-full aspect-[4/3] object-cover rounded-xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition">
+        </div>
+        <a href="https://ko-liggey-show.pages.dev" target="_blank" rel="noopener noreferrer" data-i18n="ko_btn" class="block text-center mt-4 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">Voir le site Ko-Liggey Show →</a>
+      </div>
+
+      <!-- CASE E-COMMERCE : MAURITANIE SHOP (VIDEO vera.mp4 + LIEN my-cosmi.pages.dev) -->
+      <div id="box-ecommerce" class="hidden rounded-2xl border-2 border-emerald-500/40 bg-slate-50 dark:bg-slate-800/50 p-4 mb-5">
+        <p class="font-bold text-sm mb-1" data-i18n="shop_title">Mauritanie Shop — Démo vidéo</p>
+        <p class="text-xs text-slate-500 mb-3" data-i18n="shop_sub">Aperçu du site e-commerce et du suivi de commande</p>
+        <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-black">
+          <video id="shop-video" src="vera.mp4" controls playsinline preload="metadata" class="w-full max-h-80 object-contain"></video>
+        </div>
+        <a id="shop-link" href="https://my-cosmi.pages.dev/" target="_blank" rel="noopener noreferrer" data-i18n="shop_btn" class="block text-center mt-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">Voir le site Mauritanie Shop →</a>
+        <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-2">
+          <a href="https://my-cosmi.pages.dev/" target="_blank" rel="noopener noreferrer" class="underline hover:text-emerald-500" dir="ltr">https://my-cosmi.pages.dev/</a>
+        </p>
+      </div>
+
+      <!-- CASE MAPS : ARNIAM -->
+      <div id="box-maps" class="hidden rounded-2xl border-2 border-sky-500/40 bg-slate-50 dark:bg-slate-800/50 p-4 mb-5">
+        <p class="font-bold text-sm mb-1">ARNIAM 🍟🍔</p>
+        <p class="text-xs text-slate-500 mb-3" data-i18n="ar_sub">Positionnement Google Maps réalisé à Nouakchott</p>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <p class="text-2xl font-bold text-sky-600">65</p>
+            <p class="text-xs text-slate-500" data-i18n="ar_views">Vues fiche Google</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <p class="text-2xl font-bold text-emerald-600">27</p>
+            <p class="text-xs text-slate-500" data-i18n="ar_inter">Interactions clients</p>
+          </div>
+        </div>
+        <p class="text-xs text-emerald-600 font-medium mt-3" data-i18n="ar_note">✓ Explosion en Décembre après optimisation</p>
+        <a href="https://maps.app.goo.gl/hMdG2V69Zs9rgct67" target="_blank" rel="noopener noreferrer" data-i18n="ar_btn" class="block text-center mt-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">Voir ARNIAM sur Google Maps →</a>
+      </div>
+
+      <a href="#contact" id="modal-cta" data-i18n="modal_cta" class="block text-center w-full px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition">Commander un projet similaire</a>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+    <button id="close-lightbox" class="absolute top-5 end-5 w-10 h-10 rounded-full bg-white/15 text-white hover:bg-white/30 text-xl">✕</button>
+    <img id="lightbox-img" src="" alt="Aperçu" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain">
+  </div>
+
   <script>
     const i18n = {
       fr: {
